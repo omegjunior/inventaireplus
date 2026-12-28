@@ -1122,7 +1122,7 @@ function inventaireplusBuildVerificationDataset($db, $inventoryId, $controlId)
 	$zones = array();
 	$canonical = array();
 	$complete = true;
-	$sql = 'SELECT v.*, p.ref AS product_ref, p.label AS product_label, c.datec AS contribution_date, uc.login AS contributor_login,';
+	$sql = 'SELECT v.*, p.ref AS product_ref, p.barcode AS product_barcode, p.label AS product_label, c.datec AS contribution_date, uc.login AS contributor_login,';
 	$sql .= ' uv.login AS verifier_login, uv.firstname AS verifier_firstname, uv.lastname AS verifier_lastname';
 	$sql .= ' FROM '.MAIN_DB_PREFIX.'inventaireplus_count_verification AS v';
 	$sql .= ' LEFT JOIN '.MAIN_DB_PREFIX.'product AS p ON p.rowid = v.fk_product';
@@ -1142,6 +1142,7 @@ function inventaireplusBuildVerificationDataset($db, $inventoryId, $controlId)
 			'zone' => (string) $obj->zone,
 			'batch' => (string) $obj->batch,
 			'product_ref' => (string) $obj->product_ref,
+			'product_barcode' => (string) $obj->product_barcode,
 			'product_label' => (string) $obj->product_label,
 			'qty_first' => (float) price2num($obj->qty_first, 'MS'),
 			'qty_verified' => $verified,
@@ -1340,7 +1341,7 @@ function inventaireplusBuildControlDataset($db, $inventoryId, $sessionId)
 	$canonical = array();
 	$maxId = 0;
 	$sql = 'SELECT c.rowid, c.fk_inventorydet, c.fk_product, c.fk_warehouse, c.batch, c.zone, c.qty, c.datec, c.fk_user_author,';
-	$sql .= ' p.ref AS product_ref, p.label AS product_label, u.login, u.firstname, u.lastname';
+	$sql .= ' p.ref AS product_ref, p.barcode AS product_barcode, p.label AS product_label, u.login, u.firstname, u.lastname';
 	$sql .= ' FROM '.MAIN_DB_PREFIX.'inventaireplus_count_contribution AS c';
 	$sql .= ' INNER JOIN '.MAIN_DB_PREFIX.'product AS p ON p.rowid = c.fk_product';
 	$sql .= ' LEFT JOIN '.MAIN_DB_PREFIX.'user AS u ON u.rowid = c.fk_user_author';
@@ -1360,6 +1361,7 @@ function inventaireplusBuildControlDataset($db, $inventoryId, $sessionId)
 			'datec' => (string) $obj->datec,
 			'fk_user_author' => (int) $obj->fk_user_author,
 			'product_ref' => (string) $obj->product_ref,
+			'product_barcode' => (string) $obj->product_barcode,
 			'product_label' => (string) $obj->product_label,
 			'user_login' => (string) $obj->login,
 			'user_name' => trim((string) $obj->firstname.' '.(string) $obj->lastname),

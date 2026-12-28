@@ -66,7 +66,7 @@ class pdf_controlecontributions extends ModelePDFFactures
 			array('key' => 'num', 'label' => 'No.', 'width' => ($withBatch ? 8 : 10), 'align' => 'C'),
 			array('key' => 'date', 'label' => 'Date', 'width' => ($withBatch ? 22 : 25), 'align' => 'C'),
 			array('key' => 'agent', 'label' => 'User', 'width' => ($withBatch ? 25 : 30), 'align' => 'L'),
-			array('key' => 'ref', 'label' => 'Ref', 'width' => ($withBatch ? 25 : 28), 'align' => 'L'),
+			array('key' => 'ref', 'label' => 'InventoryPlusProductBarcode', 'width' => ($withBatch ? 25 : 28), 'align' => 'L'),
 			array('key' => 'label', 'label' => 'Label', 'width' => ($withBatch ? 49 : 60), 'align' => 'L'),
 		);
 		if ($withBatch) {
@@ -152,7 +152,7 @@ class pdf_controlecontributions extends ModelePDFFactures
 					'num' => (string) $lineNumber,
 					'date' => dol_print_date($this->db->jdate($line['datec']), 'dayhour'),
 					'agent' => ($line['user_name'] !== '' ? $line['user_name'] : $line['user_login']),
-					'ref' => $line['product_ref'],
+					'ref' => $line['product_barcode'],
 					'label' => $line['product_label'],
 					'batch' => $line['batch'],
 					'qty' => ($blindCount ? '' : price($line['qty'])),
@@ -300,7 +300,7 @@ class pdf_controlecontributions extends ModelePDFFactures
 	protected function rowHeight(&$pdf, $line, $outputlangs)
 	{
 		$pdf->SetFont('', '', 7);
-		$values = array('agent' => ($line['user_name'] !== '' ? $line['user_name'] : $line['user_login']), 'ref' => $line['product_ref'], 'label' => $line['product_label'], 'batch' => $line['batch']);
+		$values = array('agent' => ($line['user_name'] !== '' ? $line['user_name'] : $line['user_login']), 'ref' => $line['product_barcode'], 'label' => $line['product_label'], 'batch' => $line['batch']);
 		$maxLines = 1;
 		foreach ($this->cols as $col) {
 			if (!isset($values[$col['key']]) || !method_exists($pdf, 'getNumLines')) continue;

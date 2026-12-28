@@ -28,7 +28,7 @@ class pdf_comptageverifie extends pdf_controlecontributions
 		$withBatch = isModEnabled('productbatch');
 		$this->cols = array(
 			array('key' => 'num', 'label' => 'No.', 'width' => 10, 'align' => 'C'),
-			array('key' => 'ref', 'label' => 'Ref', 'width' => 32, 'align' => 'L'),
+			array('key' => 'ref', 'label' => 'InventoryPlusProductBarcode', 'width' => 32, 'align' => 'L'),
 			array('key' => 'label', 'label' => 'Label', 'width' => ($withBatch ? 72 : 94), 'align' => 'L'),
 		);
 		if ($withBatch) $this->cols[] = array('key' => 'batch', 'label' => 'Batch', 'width' => 28, 'align' => 'L');
@@ -87,7 +87,7 @@ class pdf_comptageverifie extends pdf_controlecontributions
 				}
 				$cells = array(
 					'num' => (string) $lineNumber,
-					'ref' => $line['product_ref'],
+					'ref' => $line['product_barcode'],
 					'label' => $line['product_label'],
 					'batch' => $line['batch'],
 					'first' => price($line['qty_first']),
@@ -120,7 +120,7 @@ class pdf_comptageverifie extends pdf_controlecontributions
 	protected function rowHeight(&$pdf, $line, $outputlangs)
 	{
 		$pdf->SetFont('', '', 7);
-		$values = array('ref' => $line['product_ref'], 'label' => $line['product_label'], 'batch' => $line['batch'], 'verifier' => ($line['verifier_name'] !== '' ? $line['verifier_name'] : $line['verifier_login']));
+		$values = array('ref' => $line['product_barcode'], 'label' => $line['product_label'], 'batch' => $line['batch'], 'verifier' => ($line['verifier_name'] !== '' ? $line['verifier_name'] : $line['verifier_login']));
 		$maxLines = 1;
 		foreach ($this->cols as $col) {
 			if (!isset($values[$col['key']]) || !method_exists($pdf, 'getNumLines')) continue;

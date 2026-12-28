@@ -103,10 +103,10 @@ class pdf_fichedecompte extends ModelePDFFactures
 		$this->marge_basse = getDolGlobalInt('MAIN_PDF_MARGIN_BOTTOM', 10);
 		$this->emetteur = $mysoc;
 		$useBatch = isModEnabled('productbatch');
-		$designationWidth = ($useBatch ? 75 : 127);
+		$designationWidth = ($useBatch ? 70 : 122);
 		$this->cols = array(
 			array('key' => 'num', 'label' => 'N°', 'width' => 9, 'align' => 'C'),
-			array('key' => 'ref', 'label' => 'REF PRODUIT', 'width' => 25, 'align' => 'L'),
+			array('key' => 'ref', 'label' => 'CODE-BARRES', 'width' => 30, 'align' => 'L'),
 			array('key' => 'designation', 'label' => 'DESIGNATION', 'width' => $designationWidth, 'align' => 'L'),
 		);
 		if ($useBatch) {
@@ -213,7 +213,7 @@ class pdf_fichedecompte extends ModelePDFFactures
 
 				$cells = array(
 					'num' => (string) $lineNumber,
-					'ref' => (string) $line['product_ref'],
+					'ref' => (string) $line['product_barcode'],
 					'designation' => (string) $line['product_label'],
 					'lot' => (string) $line['batch'],
 					'expiry' => $this->formatExpiryDate($line),
@@ -395,7 +395,7 @@ class pdf_fichedecompte extends ModelePDFFactures
 		$pdf->SetFont('', '', $defaultFontSize - 1);
 		$maxLines = 1;
 		$texts = array(
-			'ref' => (string) $line['product_ref'],
+			'ref' => (string) $line['product_barcode'],
 			'designation' => (string) $line['product_label'],
 			'lot' => (string) $line['batch'],
 			'expiry' => $this->formatExpiryDate($line),

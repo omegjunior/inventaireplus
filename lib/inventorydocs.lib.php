@@ -113,7 +113,7 @@ function inventaireplusFetchInventoryDocumentLines($db, $inventoryId, $onlyDiscr
 
 	$sql = "SELECT id.rowid, id.fk_inventory, id.fk_warehouse, id.fk_product, id.batch,";
 	$sql .= " id.qty_stock, id.qty_view, id.qty_regulated, id.pmp_real, id.pmp_expected,";
-	$sql .= " p.ref AS product_ref, p.label AS product_label,";
+	$sql .= " p.ref AS product_ref, p.barcode AS product_barcode, p.label AS product_label,";
 	$sql .= " ef.product_ref_snapshot, ef.product_label_snapshot, ef.category_label_snapshot,";
 	$sql .= " ef.batch_snapshot, ef.eatby_snapshot, ef.sellby_snapshot, ef.justification_text,";
 	$sql .= " ".$categoryIdSql." AS category_id_default,";
@@ -150,6 +150,7 @@ function inventaireplusFetchInventoryDocumentLines($db, $inventoryId, $onlyDiscr
 			'fk_warehouse' => (int) $obj->fk_warehouse,
 			'fk_product' => (int) $obj->fk_product,
 			'product_ref' => (!empty($obj->product_ref_snapshot) ? (string) $obj->product_ref_snapshot : (string) $obj->product_ref),
+			'product_barcode' => (string) $obj->product_barcode,
 			'product_label' => (!empty($obj->product_label_snapshot) ? (string) $obj->product_label_snapshot : (string) $obj->product_label),
 			'batch' => (!empty($obj->batch_snapshot) ? (string) $obj->batch_snapshot : (string) $obj->batch),
 			'eatby' => $obj->eatby_snapshot,

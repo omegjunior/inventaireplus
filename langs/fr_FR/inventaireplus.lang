@@ -124,6 +124,7 @@ InventoryPlusCollaborativeControlSequenceLabel=Feuille n°
 InventoryPlusCollaborativeVerifiedQty=Quantité vérifiée
 InventoryPlusCollaborativeControlDifference=Écart de contrôle
 InventoryPlusCollaborativeObservation=Observation
+InventoryPlusProductBarcode=Code-barres
 InventoryPlusCollaborativeCountAgents=Agent(s) de comptage
 InventoryPlusCollaborativeController=Contrôleur
 InventoryPlusCollaborativeControllers=Contrôleur(s)
