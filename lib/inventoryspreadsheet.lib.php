@@ -29,7 +29,7 @@ function inventaireplusWriteControlSpreadsheet($dataset, $sequence, $dirOutput, 
 {
 	global $db;
 
-	$headers = array('No.', 'InventoryPlusCollaborativeZone', 'Date', 'User', 'Ref', 'Label');
+	$headers = array('No.', 'InventoryPlusCollaborativeZone', 'Date', 'User', 'InventoryPlusProductBarcode', 'Label');
 	if (isModEnabled('productbatch')) $headers[] = 'Batch';
 	$headers = array_merge($headers, array('InventoryPlusCollaborativeFirstCountQty', 'InventoryPlusCollaborativeVerifiedQty', 'InventoryPlusCollaborativeControlDifference', 'InventoryPlusCollaborativeObservation'));
 	$rows = array();
@@ -37,7 +37,7 @@ function inventaireplusWriteControlSpreadsheet($dataset, $sequence, $dirOutput, 
 	foreach ($dataset['zones'] as $zone) {
 		foreach ($zone['lines'] as $line) {
 			$number++;
-			$row = array($number, $line['zone'], dol_print_date($db->jdate($line['datec']), 'dayhour'), ($line['user_name'] !== '' ? $line['user_name'] : $line['user_login']), $line['product_ref'], $line['product_label']);
+			$row = array($number, $line['zone'], dol_print_date($db->jdate($line['datec']), 'dayhour'), ($line['user_name'] !== '' ? $line['user_name'] : $line['user_login']), $line['product_barcode'], $line['product_label']);
 			if (isModEnabled('productbatch')) $row[] = $line['batch'];
 			$rows[] = array_merge($row, array($blindCount ? '' : (float) $line['qty'], '', '', ''));
 		}
@@ -59,7 +59,7 @@ function inventaireplusWriteControlSpreadsheet($dataset, $sequence, $dirOutput, 
  */
 function inventaireplusWriteVerificationSpreadsheet($dataset, $sequence, $dirOutput, $langs)
 {
-	$headers = array('No.', 'InventoryPlusCollaborativeZone', 'Ref', 'Label');
+	$headers = array('No.', 'InventoryPlusCollaborativeZone', 'InventoryPlusProductBarcode', 'Label');
 	if (isModEnabled('productbatch')) $headers[] = 'Batch';
 	$headers = array_merge($headers, array('InventoryPlusCollaborativeFirstCountQty', 'InventoryPlusCollaborativeVerifiedQty', 'InventoryPlusCollaborativeControlDifference', 'InventoryPlusCollaborativeVerifier'));
 	$rows = array();
@@ -67,7 +67,7 @@ function inventaireplusWriteVerificationSpreadsheet($dataset, $sequence, $dirOut
 	foreach ($dataset['zones'] as $zone) {
 		foreach ($zone['lines'] as $line) {
 			$number++;
-			$row = array($number, $line['zone'], $line['product_ref'], $line['product_label']);
+			$row = array($number, $line['zone'], $line['product_barcode'], $line['product_label']);
 			if (isModEnabled('productbatch')) $row[] = $line['batch'];
 			$rows[] = array_merge($row, array((float) $line['qty_first'], (float) $line['qty_verified'], (float) $line['difference'], ($line['verifier_name'] !== '' ? $line['verifier_name'] : $line['verifier_login'])));
 		}
